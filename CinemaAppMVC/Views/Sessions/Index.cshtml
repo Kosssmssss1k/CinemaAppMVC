@@ -1,0 +1,225 @@
+﻿@using CinemaAppMVC
+@model PaginatedList<CinemaAppMVC.Models.Session>
+
+@{
+    ViewData["Title"] = "Розклад сеансів";
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    .custom-table {
+        border-collapse: collapse;
+        width: 100%;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        margin-top: 20px;
+        background: white;
+    }
+
+        .custom-table th, .custom-table td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+            vertical-align: middle;
+        }
+
+        .custom-table th {
+            background-color: #007bff;
+            color: white;
+        }
+
+            .custom-table th a {
+                color: white;
+                text-decoration: none;
+                display: block;
+                width: 100%;
+            }
+
+                .custom-table th a:hover {
+                    text-decoration: underline;
+                }
+
+    .btn-add {
+        padding: 10px 20px;
+        background-color: #28a745;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+    }
+
+        .btn-add:hover {
+            background-color: #218838;
+            color: white;
+        }
+
+    .search-box {
+        margin-bottom: 20px;
+        padding: 15px;
+        background: #fff;
+        border-radius: 5px;
+        display: flex;
+        gap: 10px;
+        align-items: center;
+    }
+
+    .search-input {
+        padding: 8px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        width: 300px;
+    }
+
+    .btn-search {
+        border: none;
+        cursor: pointer;
+        background-color: #17a2b8;
+        color: white;
+        padding: 8px 15px;
+        border-radius: 4px;
+    }
+
+        .btn-search:hover {
+            background-color: #138496;
+        }
+
+    .btn-action {
+        padding: 5px 10px;
+        text-decoration: none;
+        border-radius: 3px;
+        font-size: 0.9em;
+        margin-right: 5px;
+        color: white;
+        display: inline-block;
+    }
+
+    .btn-edit {
+        background-color: #007bff;
+    }
+
+        .btn-edit:hover {
+            background-color: #0056b3;
+            color: white;
+        }
+
+    .btn-delete {
+        background-color: #dc3545;
+    }
+
+        .btn-delete:hover {
+            background-color: #c82333;
+            color: white;
+        }
+
+    .pagination-container {
+        margin-top: 20px;
+        text-align: center;
+    }
+
+    .btn-page {
+        padding: 8px 16px;
+        border: 1px solid #ddd;
+        background-color: white;
+        color: #333;
+        text-decoration: none;
+        margin: 0 2px;
+        border-radius: 4px;
+    }
+
+        .btn-page.disabled {
+            color: #ccc;
+            pointer-events: none;
+            border-color: #eee;
+        }
+
+        .btn-page:hover:not(.disabled) {
+            background-color: #f2f2f2;
+        }
+</style>
+
+<h1>📅 Розклад сеансів</h1>
+
+<form asp-action="Index" method="get" class="search-box">
+    <label>Пошук за фільмом:</label>
+    <input type="text" name="SearchString" value="@ViewData["CurrentFilter"]" class="search-input" placeholder="Введіть назву..." />
+    <input type="submit" value="Знайти" class="btn-search" />
+</form>
+
+<p>
+    <a asp-action="Create" class="btn-add">+ Додати сеанс</a>
+</p>
+
+<table class="custom-table">
+    <thead>
+        <tr>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["MovieSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                    Фільм ⇅
+                </a>
+            </th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["DateSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                    Час початку ⇅
+                </a>
+            </th>
+            <th>Зал</th>
+            <th>
+                <a asp-action="Index" asp-route-sortOrder="@ViewData["PriceSortParm"]" asp-route-currentFilter="@ViewData["CurrentFilter"]">
+                    Ціна квитка ⇅
+                </a>
+            </th>
+            <th style="width: 200px;">Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <strong>@Html.DisplayFor(modelItem => item.Movie.Title)</strong>
+                </td>
+                <td>
+                    @item.StartTime.ToString("g")
+                </td>
+                <td>
+                    Зал №@Html.DisplayFor(modelItem => item.RoomNumber)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.TicketPrice) грн
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action btn-edit">✎ Ред.</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action btn-delete">🗑 Вид.</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="pagination-container">
+    @{
+        var prevDisabled = !Model.HasPreviousPage ? "disabled" : "";
+        var nextDisabled = !Model.HasNextPage ? "disabled" : "";
+    }
+
+    <a asp-action="Index"
+       asp-route-sortOrder="@ViewData["CurrentSort"]"
+       asp-route-pageNumber="@(Model.PageIndex - 1)"
+       asp-route-currentFilter="@ViewData["CurrentFilter"]"
+       class="btn-page @prevDisabled">
+        ← Назад
+    </a>
+
+    <span style="margin: 0 10px; color: #666;">Сторінка @Model.PageIndex з @Model.TotalPages</span>
+
+    <a asp-action="Index"
+       asp-route-sortOrder="@ViewData["CurrentSort"]"
+       asp-route-pageNumber="@(Model.PageIndex + 1)"
+       asp-route-currentFilter="@ViewData["CurrentFilter"]"
+       class="btn-page @nextDisabled">
+        Вперед →
+    </a>
+</div>

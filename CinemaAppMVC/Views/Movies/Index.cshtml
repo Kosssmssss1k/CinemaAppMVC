@@ -1,0 +1,122 @@
+﻿@model IEnumerable<CinemaAppMVC.Models.Movie>
+
+@{
+    ViewData["Title"] = "Розклад кінотеатру";
+}
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f9f9f9;
+    }
+
+    h1 {
+        color: #333;
+        margin-bottom: 20px;
+    }
+
+    .custom-table {
+        border-collapse: collapse;
+        width: 100%;
+        background-color: white;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        margin-top: 20px;
+    }
+
+    .custom-table th, .custom-table td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+    }
+
+    .custom-table th {
+        background-color: #007bff; 
+        color: white;
+    }
+
+    .custom-table tr:nth-child(even) {
+        background-color: #f2f2f2;
+    }
+
+    .custom-table tr:hover {
+        background-color: #e2e6ea;
+    }
+
+    .btn-add {
+        display: inline-block;
+        padding: 10px 20px;
+        background-color: #28a745;
+        color: white;
+        text-decoration: none;
+        border-radius: 5px;
+        font-weight: bold;
+        border: none;
+    }
+
+    .btn-add:hover {
+        background-color: #218838;
+        color: white;
+        text-decoration: none;
+    }
+
+    .btn-action {
+        padding: 5px 10px;
+        text-decoration: none;
+        border-radius: 3px;
+        font-size: 0.9em;
+        margin-right: 5px;
+        color: white;
+    }
+
+    .btn-edit { background-color: #007bff; }
+    .btn-edit:hover { background-color: #0056b3; }
+
+    .btn-details { background-color: #17a2b8; }
+    .btn-details:hover { background-color: #117a8b; }
+
+    .btn-delete { background-color: #dc3545; }
+    .btn-delete:hover { background-color: #c82333; }
+
+    small {
+        color: #666;
+    }
+</style>
+
+<h1>🎬 Розклад сеансів</h1>
+
+<p>
+    <a asp-action="Create" class="btn-add">+ Додати новий фільм</a>
+</p>
+
+<table class="custom-table">
+    <thead>
+        <tr>
+            <th>Назва фільму</th>
+            <th style="width: 150px;">Жанр</th>
+            <th style="width: 120px;">Тривалість</th>
+            <th style="width: 250px;">Дії</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>
+                    <strong>@Html.DisplayFor(modelItem => item.Title)</strong><br />
+                    <small>@item.Description</small>
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.Genre)
+                </td>
+                <td>
+                    @Html.DisplayFor(modelItem => item.DurationMinutes) хв
+                </td>
+                <td>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action btn-edit">✎ Ред.</a>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn-action btn-details">ℹ Інфо</a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action btn-delete">🗑 Вид.</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

@@ -34,6 +34,11 @@
         box-sizing: border-box;
     }
 
+    .input-validation-error {
+        border-color: #dc3545;
+        background-color: #fff8f8;
+    }
+
     .btn-save {
         display: block;
         width: 100%;
@@ -66,7 +71,9 @@
 
     .text-danger {
         color: #dc3545;
-        font-size: 0.9em;
+        font-size: 0.85em;
+        margin-top: 3px;
+        display: block;
     }
 </style>
 
@@ -78,26 +85,26 @@
         <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
         <div>
-            <label asp-for="Title">Назва фільму</label>
+            <label asp-for="Title"></label>
             <input asp-for="Title" placeholder="Наприклад: Avatar" />
             <span asp-validation-for="Title" class="text-danger"></span>
         </div>
 
         <div>
-            <label asp-for="Genre">Жанр</label>
+            <label asp-for="Genre"></label>
             <input asp-for="Genre" placeholder="Наприклад: Sci-Fi" />
             <span asp-validation-for="Genre" class="text-danger"></span>
         </div>
 
         <div>
-            <label asp-for="Description">Опис</label>
+            <label asp-for="Description"></label>
             <textarea asp-for="Description" rows="3" placeholder="Короткий опис"></textarea>
             <span asp-validation-for="Description" class="text-danger"></span>
         </div>
 
         <div>
-            <label asp-for="DurationMinutes">Тривалість (хв)</label>
-            <input asp-for="DurationMinutes" type="number" value="90" />
+            <label asp-for="DurationMinutes"></label>
+            <input asp-for="DurationMinutes" />
             <span asp-validation-for="DurationMinutes" class="text-danger"></span>
         </div>
 
@@ -106,3 +113,9 @@
 
     <a asp-action="Index" class="back-link">← Повернутися до списку</a>
 </div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -23,6 +23,7 @@ namespace CinemaAppMVC.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
         public async Task<IActionResult> Create([Bind("Title,Genre,Description,DurationMinutes")] Movie movie)
         {
             if (ModelState.IsValid)

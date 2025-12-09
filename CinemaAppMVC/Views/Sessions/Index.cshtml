@@ -100,19 +100,9 @@
         background-color: #007bff;
     }
 
-        .btn-edit:hover {
-            background-color: #0056b3;
-            color: white;
-        }
-
     .btn-delete {
         background-color: #dc3545;
     }
-
-        .btn-delete:hover {
-            background-color: #c82333;
-            color: white;
-        }
 
     .pagination-container {
         margin-top: 20px;
@@ -148,9 +138,12 @@
     <input type="submit" value="Знайти" class="btn-search" />
 </form>
 
-<p>
-    <a asp-action="Create" class="btn-add">+ Додати сеанс</a>
-</p>
+@if (User.IsInRole("Admin"))
+{
+    <p>
+        <a asp-action="Create" class="btn-add">+ Додати сеанс</a>
+    </p>
+}
 
 <table class="custom-table">
     <thead>
@@ -171,7 +164,10 @@
                     Ціна квитка ⇅
                 </a>
             </th>
-            <th style="width: 200px;">Дії</th>
+            @if (User.IsInRole("Admin"))
+            {
+                <th style="width: 200px;">Дії</th>
+            }
         </tr>
     </thead>
     <tbody>
@@ -190,10 +186,13 @@
                 <td>
                     @Html.DisplayFor(modelItem => item.TicketPrice) грн
                 </td>
-                <td>
-                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action btn-edit">✎ Ред.</a>
-                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action btn-delete">🗑 Вид.</a>
-                </td>
+                @if (User.IsInRole("Admin"))
+                {
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn-action btn-edit">✎ Ред.</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn-action btn-delete">🗑 Вид.</a>
+                    </td>
+                }
             </tr>
         }
     </tbody>

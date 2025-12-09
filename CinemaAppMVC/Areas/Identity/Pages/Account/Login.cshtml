@@ -1,0 +1,102 @@
+﻿@page
+@model LoginModel
+
+@{
+    ViewData["Title"] = "Вхід";
+}
+
+<style>
+    body {
+        background-color: #f9f9f9;
+    }
+
+    .login-card {
+        background-color: white;
+        padding: 40px;
+        border-radius: 8px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        max-width: 450px;
+        margin: 50px auto;
+    }
+
+    .login-header {
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+        .login-header h1 {
+            font-size: 24px;
+            color: #333;
+        }
+
+    .form-control {
+        padding: 12px;
+        border-radius: 5px;
+    }
+
+    .btn-login {
+        width: 100%;
+        padding: 12px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 5px;
+        background-color: #007bff;
+        border: none;
+        color: white;
+        margin-top: 20px;
+    }
+
+        .btn-login:hover {
+            background-color: #0056b3;
+        }
+
+    .links {
+        text-align: center;
+        margin-top: 20px;
+        font-size: 0.9em;
+    }
+
+        .links a {
+            color: #007bff;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+            .links a:hover {
+                text-decoration: underline;
+            }
+</style>
+
+<div class="login-card">
+    <div class="login-header">
+        <h1>Вхід у систему</h1>
+        <p class="text-muted">Введіть свої дані для входу</p>
+    </div>
+
+    <form id="account" method="post">
+        <div asp-validation-summary="ModelOnly" class="text-danger" role="alert"></div>
+
+        <div class="form-floating mb-3">
+            <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+            <label asp-for="Input.Email">Email адреса</label>
+            <span asp-validation-for="Input.Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-floating mb-3">
+            <input asp-for="Input.Password" class="form-control" autocomplete="current-password" aria-required="true" placeholder="password" />
+            <label asp-for="Input.Password">Пароль</label>
+            <span asp-validation-for="Input.Password" class="text-danger"></span>
+        </div>
+
+        <button id="login-submit" type="submit" class="btn-login">Увійти</button>
+    </form>
+
+    <div class="links">
+        <a asp-page="./Register" asp-route-returnUrl="@Model.ReturnUrl">Зареєструватися як новий користувач</a>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

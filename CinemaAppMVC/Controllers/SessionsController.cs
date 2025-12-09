@@ -1,10 +1,12 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using CinemaAppMVC.Models;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 using Microsoft.EntityFrameworkCore;
-using CinemaAppMVC.Models;
 
 namespace CinemaAppMVC.Controllers
 {
+    [Authorize]
     public class SessionsController : Controller
     {
         private readonly CinemaContext _context;
@@ -13,6 +15,8 @@ namespace CinemaAppMVC.Controllers
         {
             _context = context;
         }
+
+        [AllowAnonymous]
         public async Task<IActionResult> Index(
             string sortOrder,
             string currentFilter,
@@ -68,6 +72,7 @@ namespace CinemaAppMVC.Controllers
             return View(await PaginatedList<Session>.CreateAsync(sessions.AsNoTracking(), pageNumber ?? 1, pageSize));
         }
 
+        [Authorize(Roles = "Admin")]
         public IActionResult Create()
         {
             ViewData["MovieId"] = new SelectList(_context.Movies, "Id", "Title");
@@ -75,13 +80,24 @@ namespace CinemaAppMVC.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([Bind("Id,StartTime,TicketPrice,RoomNumber,MovieId")] Session session)
         {
-            _context.Add(session);
-            await _context.SaveChangesAsync();
-            return RedirectToAction(nameof(Index));
+            ModelState.Remove("Movie");
+
+            if (ModelState.IsValid)
+            {
+                _context.Add(session);
+                await _context.SaveChangesAsync();
+                return RedirectToAction(nameof(Index));
+            }
+
+            ViewData["MovieId"] = new SelectList(_context.Movies, "Id", "Title", session.MovieId);
+            return View(session);
         }
 
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int? id)
         {
             if (id == null) return NotFound();
@@ -94,6 +110,7 @@ namespace CinemaAppMVC.Controllers
         }
 
         [HttpPost]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Edit(int id, [Bind("Id,StartTime,TicketPrice,RoomNumber,MovieId")] Session session)
         {
             if (id != session.Id) return NotFound();
@@ -104,6 +121,7 @@ namespace CinemaAppMVC.Controllers
             return RedirectToAction(nameof(Index));
         }
 
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Delete(int? id)
         {
             if (id == null) return NotFound();
@@ -118,6 +136,7 @@ namespace CinemaAppMVC.Controllers
         }
 
         [HttpPost, ActionName("Delete")]
+        [Authorize(Roles = "Admin")]
         public async Task<IActionResult> DeleteConfirmed(int id)
         {
             var session = await _context.Sessions.FindAsync(id);

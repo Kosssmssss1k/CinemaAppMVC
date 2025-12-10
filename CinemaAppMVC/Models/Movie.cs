@@ -1,4 +1,5 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace CinemaAppMVC.Models
 {
@@ -24,6 +25,7 @@ namespace CinemaAppMVC.Models
         [Display(Name = "Тривалість (хв)")]
         public int DurationMinutes { get; set; }
 
+        [JsonIgnore]
         public ICollection<Session>? Sessions { get; set; }
     }
 }

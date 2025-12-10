@@ -80,7 +80,6 @@ namespace CinemaAppMVC.Controllers
         }
 
         [HttpPost]
-        [ValidateAntiForgeryToken]
         [Authorize(Roles = "Admin")]
         public async Task<IActionResult> Create([Bind("Id,StartTime,TicketPrice,RoomNumber,MovieId")] Session session)
         {
